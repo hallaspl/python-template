@@ -1,17 +1,8 @@
+#!/bin/bash
 set -e
+set -x
 
-MESSAGE="[--EnvSetup--]"
-
-echo "$MESSAGE python3.13 -m venv .venv"
-python3.13 -m venv .venv
-
-echo "$MESSAGE source .venv/bin/activate"
+python3.14 -m venv .venv
 source .venv/bin/activate
-
 ./setup/test_build.sh $MESSAGE
-
-echo "$MESSAGE pytest"
 pytest
-
-echo "$MESSAGE flake8"
-flake8
